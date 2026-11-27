@@ -156,11 +156,8 @@ Used for optical transparency (requires 0% fan and slow speeds).
 
 ## 🛠️ QIDI Box Troubleshooting & Diagnostic Protocol
 Whenever the user reports an issue with the QIDI Box (box disappearing from QIDI Studio, slot mapping errors, sync failures, or offline symptoms):
-1. **Immediately run the diagnostic probe:**
-   ```bash
-   python3 scripts/check_box.py
-   ```
-   *(Or query `http://<printer_ip>/printer/objects/query?save_variables=variables`)*
+1. **Query Moonraker directly to isolate client vs. hardware state:**
+   `http://<printer_ip>/printer/objects/query?save_variables=variables`
 2. **Isolate the root cause instantly:**
    - **Hardware & Moonraker OK (`mcu_box1` connected, `box_count: 1`):** The hardware, USB connection, MCU, and Moonraker are 100% healthy. The issue is strictly client-side:
      - QIDI Studio's WebSocket dropped or failed to subscribe after a Wi-Fi blip or printer reboot $\rightarrow$ **Restart QIDI Studio**.
